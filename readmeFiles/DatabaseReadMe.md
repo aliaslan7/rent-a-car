@@ -1,0 +1,1 @@
+![DB_SCHEMA.png](DB_SCHEMA.png)

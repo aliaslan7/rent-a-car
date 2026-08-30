@@ -1,0 +1,78 @@
+package com.alibiner.UI;
+
+import com.alibiner.UI.customer.CustomerHomeUI;
+import com.alibiner.UI.vehicle.admin.AdminVehicleUI;
+import com.alibiner.UI.util.CustomPrint;
+import com.alibiner.enums.Role;
+
+import java.util.Scanner;
+
+public class VehicleUI {
+    public static void view(Scanner scanner){
+        while (true){
+            if (UserSession.isEmpty()){
+                CustomPrint.printRed("Lütfen giriş yapınız!");
+                return;
+            }
+
+            System.out.println();
+            System.out.println("==============Araç İşlemleri===============");
+
+            System.out.println();
+            System.out.println("1 - Araç İşlemleri Ekranı");
+            System.out.println("0 - Bir Üst Menü");
+            System.out.print("Seçiminiz: ");
+            String choice = scanner.nextLine();
+            switch (choice){
+                case "1":
+                    break;
+                case "0":
+                    return;
+                default:
+                    CustomPrint.printRed("Hatalı veri girişi yaptınız!");
+                    continue;
+
+            }
+
+
+            if (UserSession.getRole().equals(Role.ADMIN))
+                adminVehicleUI(scanner);
+            else
+                customerUI(scanner);
+        }
+    }
+
+    private static void adminVehicleUI(Scanner scanner){
+        while (true){
+            if (UserSession.isEmpty()){
+                CustomPrint.printRed("Lütfen giriş yapınız!");
+                return;
+            }
+
+            System.out.println();
+            System.out.println("==============Araç İşlemleri===============");
+            System.out.println();
+            System.out.println("1 - Araç İşlemleri");
+            System.out.println("0 - Üst Menü");
+            System.out.print("Seçiminiz: ");
+            String choice = scanner.nextLine();
+
+            switch (choice){
+                case "1":
+                    AdminVehicleUI.view(scanner);
+                    break;
+                case "0":
+                    return;
+                default:
+                    CustomPrint.printRed("Hatalı veri girişi yaptınız!");
+                    break;
+            }
+        }
+
+    }
+
+
+    private static void customerUI(Scanner scanner){
+        CustomerHomeUI.view(scanner);
+    }
+}
